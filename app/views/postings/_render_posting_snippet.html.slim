@@ -1,5 +1,9 @@
+/ consider that posting is decorated object
+  instead make a condition if its Postings::Article
 -image = posting.article_with_image
 -if image
+  / move it to separate partial, as it works only for Postings::Article
+    add a condition if your method on decorated object is not nil
   figure id="img_#{posting.id}"
     img src="#{image['src']}" alt="#{image['alt'] || posting.title}" data-image="#{image['data-image']}"
 .teaser id="teaser_#{posting.id}"
